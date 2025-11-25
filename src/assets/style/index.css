@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+
+
+@theme{
+  --font-mongolia: South Mongolia, "sans-serif";
+  --font-playfairDisplay: Playfair Display, "sans-serif";
+  --font-Montserrat: Montserrat, sans-serif;
+}
+
+@layer base{
+  @font-face {
+    font-family: 'South Mongolia';
+    src: url('../fonts/TKSouthMongolia-Regular.ttf') format('opentype');
+  }
+  @font-face {
+  font-family: 'Playfair Display'; /* Tên bạn đặt cho font 2 */
+  src: url('../fonts/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+  }
+
+  body {
+    font-family: "Montserrat", sans-serif;
+  }
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+}
+
+@layer utilities {
+  .line {
+    width: 50px;
+    height: 1px;
+    background-color: #1B1818;
+  }
+}
