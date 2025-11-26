@@ -1,7 +1,7 @@
 import Frame26Img from "../assets/img/Frame 26.png";
 export default function AboutSection() {
   return (
-    <section className="about-section">
+    <section className="about-section mt-9">
       <h2 className="text-[20px] font-normal">
         <i>Triển Lãm Ảnh</i>
       </h2>
@@ -26,7 +26,7 @@ export default function AboutSection() {
           của thiên nhiên.”
         </p>
         <img
-          className="w-full max-w-[800px] h-[341px] object-cover rounded-[20px]"
+          className="w-full max-w-[800px] md:h-[341px] h-[141px] md:object-cover object-contain rounded-[20px]"
           src={Frame26Img}
           alt="Giọt sương"
         />

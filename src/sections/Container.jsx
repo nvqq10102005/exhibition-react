@@ -7,7 +7,7 @@ import GoalsSection from "./GoalsSection";
 const Container = () => {
   return (
     <>
-      <section className="h-full w-[800px] mx-auto mt-8 bg-[#FFFFFF]">
+      <section className="h-full w-[90%] md:w-[800px] mx-auto mt-8 bg-[#FFFFFF]">
         <AboutSection></AboutSection>
         <AuthorSection></AuthorSection>
         <GoalsSection></GoalsSection>

@@ -54,16 +54,17 @@ export const journeyChapters = [
 ];
 
 const ChapterSection = () => {
-  const listItem = journeyChapters.slice(1, -1);
+  const listItem = journeyChapters.slice(0, -1);
 
   return (
     <>
+      {/* ... (Phần Chương 1-4 không thay đổi) */}
       <div className="chapter-section mt-12">
         <p className="tracking-[3.6px] uppercase text-[12px] text-[#737373] text-center font-normal">
           Triển lãm
         </p>
         <div className="line mx-auto my-3"></div>
-        <p className="text-[48px] font-playfairDisplay text-center text-[#1A1A1A]">
+        <p className="text-[28px] md:text-[48px] font-playfairDisplay text-center text-[#1A1A1A]">
           Hành trình của "SƯƠNG"
         </p>
         <p className="font-Montserrat text-[16px] text-[#1A1A1A99] text-center mt-2">
@@ -76,20 +77,21 @@ const ChapterSection = () => {
 
       {listItem.map((list) => (
         <div key={list.id} className="chapter-items">
-          <p className="font-playfairDisplay text-[36px] text-[#1A1A1A] my-6">
+          <p className="font-playfairDisplay text-[26px] md:text-[36px] text-[#1A1A1A] my-3">
             {list.title}
           </p>
           <p className="text-[#1A1A1A99] text-[18px] font-normal font-playfairDisplay italic">
             {list.subtitle}
           </p>
-          <div className="line bg-[#1A1A1A4D] my-6"></div>
+          <div className="h-[1px] w-12 bg-[#1A1A1A4D] my-4"></div>
           <p className="text-[#1A1A1AB2] text-[16px]">{list.text}</p>
-          <div className="rounded-[20px] my-6">
+          <div className="rounded-[20px] mt-10 mb-6">
             <img src={list.image} alt={list.alt} />
           </div>
         </div>
       ))}
-
+      {/* ------------------------------------- */}
+      {/* --- CHƯƠNG 5: Đã Fix Responsive Mobile --- */}
       <div className="chapter-items">
         <p className="font-playfairDisplay text-[36px] text-[#1A1A1A] my-6">
           Chương 5: Sương – Kết thúc và Tái sinh
@@ -103,56 +105,70 @@ const ChapterSection = () => {
           Nhưng đây không phải là sự kết thúc, mà là khởi đầu của một vòng tuần
           hoàn mới – hứa hẹn sự tái sinh và hy vọng.
         </p>
-        <div className="w-full h-[452px] bg-[#F2F2F2] mt-10 rounded-t-[20px] relative">
-          <div className="absolute w-[360px] h-[265px] top-[52px] left-[24px]">
-            <p className="text-[48px] font-playfairDisplay tracking-[-1.2px] mb-3">
+
+        {/* CONTAINER CHÍNH */}
+        {/* Thay h-[1072px] bằng h-auto/min-h-fit trên mobile. Giữ md:h-[452px] và relative cho desktop. */}
+        <div className="w-full **h-auto** md:h-[462px] bg-[#F2F2F2] mt-10 rounded-t-[20px] relative **p-4 md:p-0**">
+          {/* KHỐI 1: Tiêu đề và Địa chỉ */}
+          {/* Trên mobile, nó là phần tử đầu tiên, không absolute, có padding */}
+          <div className="**relative p-3 pt-8** md:absolute md:w-[380px] w-full md:h-[265px] md:top-[28px] md:left-[12px]">
+            <p className="text-[38px] md:text-[48px] font-playfairDisplay tracking-[-1.2px] mb-3">
               Không gian <br /> và Trải nghiệm
             </p>
-            <div className="px-3 py-5 flex flex-col gap-4 border-solid border border-[#1A1A1A80] rounded-[10px]">
+            <div className="tracking-tighter px-5 py-4 flex flex-col gap-3 border-solid border border-[#1A1A1A80] rounded-[10px] **mt-4**">
               <p>
                 <b>Không gian triển lãm tại Hải An Gallery</b>
               </p>
-              <p>
+              <p className="text-[#1A1A1AB2]">
                 Tầng 4 - Nhà sách Hải An, 2B Nguyễn Thị Minh Khai, P.Tân Định,
                 TPHCM
               </p>
             </div>
           </div>
 
-          <div>
+          {/* KHỐI 2: Ảnh Địa điểm (Hình tròn) */}
+          {/* Trên mobile, nó nằm ngay dưới khối 1, căn giữa, không absolute.
+             Giữ kích thước w-full, aspect-square trên mobile để không bị vỡ. */}
+          <div className="**mt-8 p-2 md:p-0 flex justify-center**">
             <img
-              className="absolute rounded-full top-[54.33px] left-[432.46px] w-[343px] h-[343px] object-cover"
+              className="**w-[300px] h-[300px] rounded-[20px]** md:absolute md:rounded-full md:top-[50.33px] md:left-[426.46px] md:w-[343px] md:h-[343px] object-cover"
               src={AddressImg}
               alt="Địa điểm trưng bày"
             />
           </div>
 
-          <div className="absolute w-[full] px-1 top-[370.83px] left-[23.56px] flex flex-row gap-6 justify-between">
-            <div className="flex gap-3 flex-row">
+          {/* KHỐI 3: 3 ảnh nhỏ và mô tả */}
+          {/* Trên mobile, nó nằm ở cuối, dùng flex-col. Giữ md:absolute cho desktop. */}
+          <div className="**relative mt-8 mb-4 p-2** md:absolute md:w-[full] md:px-0 md:top-[344.83px] md:left-[23.56px] flex flex-col md:flex-row md:gap-10 gap-2 justify-between">
+            {/* 3 Hình ảnh */}
+            {/* Thêm flex-shrink-0 để ảnh không bị co lại trên mobile và overflow-x-auto để cuộn ngang. */}
+            <div className="flex gap-3 flex-row justify-center **overflow-x-auto pb-2**">
               <img
-                className="w-[111.11111450195312px] h-[205px] rounded-[80px]"
+                className=" w-[100px] h-[205px] rounded-[80px] md:w-[111.2px] object-cover"
                 src={base1Img}
                 alt=""
               />
               <img
-                className="w-[111.11111450195312px] h-[205px] rounded-[80px]"
+                className=" w-[100px] h-[205px] rounded-[80px] md:w-[111.2px] object-cover"
                 src={base2Img}
                 alt=""
               />
               <img
-                className="w-[111.11111450195312px] h-[205px] rounded-[80px]"
+                className=" w-[100px] h-[205px] rounded-[80px] md:w-[111.2px] object-cover"
                 src={base3Img}
                 alt=""
               />
             </div>
-            <div className="flex flex-col self-end gap-[6px] w-[365px] h-[89.1111068725586px]">
-              <div className="bg-[#252525] w-[28.88888931274414px] h-[3.3333332538604736px]"></div>
+
+            {/* Văn bản mô tả */}
+            <div className="flex flex-col md:self-end gap-[6px] **w-full** md:w-[365px] h-auto">
+              <div className="bg-[#252525] w-[29px] h-[3.3px]"></div>
               <p className="font-medium font-Montserrat">
                 KHÔNG GIAN TRIỂN LÃM ĐỘC ĐÁO
               </p>
               <p>
-                Hơn <b>100 tác phẩm nhiếp ảnh</b> được chọn lọc, đưa người xem
-                đi qua hành trình của sương
+                Hơn <span className="font-medium">100 tác phẩm nhiếp ảnh</span>{" "}
+                được chọn lọc, đưa người xem đi qua hành trình của sương
               </p>
             </div>
           </div>

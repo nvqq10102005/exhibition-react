@@ -33,7 +33,7 @@ export default function AuthorSection() {
           thành phố...
         </p>
         <img
-          className="w-full max-w-[800px] h-[428px] object-cover rounded-[20px]"
+          className="w-full max-w-[800px] h-[228px] md:h-[428px] object-cover rounded-[20px]"
           src={FrameDHImg}
           alt="Tác Giả Dương Huy"
         />

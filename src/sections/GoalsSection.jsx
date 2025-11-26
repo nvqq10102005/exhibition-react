@@ -8,12 +8,12 @@ const GoalsSection = () => {
   return (
     <>
       <div className="goals-section mt-8">
-        <h2 className="text-[48px] font-playfairDisplay text-[#1B1818] text-center">
+        <h2 className="text-[38px] md:text-[48px] font-playfairDisplay text-[#1B1818] text-center">
           Mục tiêu và ý nghĩa
         </h2>
         <div className="line mx-auto my-5"></div>
         <div className="mt-8">
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 grid-cols-1 gap-6">
             <div className="flex flex-col justify-between ">
               <div className="p-4">
                 <p className="font-Montserrat font-bold uppercase text-[#1A1A1A] mb-2">
@@ -64,7 +64,7 @@ const GoalsSection = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 grid-cols-1 gap-6">
             <div className="rounded-[20px] w-full h-full">
               <img
                 className="object-cover"
